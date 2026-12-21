@@ -5,6 +5,10 @@
 (function(){var P='volvo-demo:',s=Storage.prototype,g=s.getItem,st=s.setItem,r=s.removeItem;
 s.getItem=function(k){return g.call(this,P+k)};s.setItem=function(k,v){return st.call(this,P+k,v)};s.removeItem=function(k){return r.call(this,P+k)};})();</script>
 <meta name="robots" content="noindex,nofollow" />
+<script>/* VOLVO UKÁZKA: obsah (texty, zprávy, články) se jen čte z databáze ostré aplikace; cokoli jiného než čtení je zablokované */
+const VOLVO_OBSAH={u:'https://fmwliouywqklxafttfjm.supabase.co',k:'sb_publishable_3Af5Q_9OqQ6O9T28fiNgCA_asCxtS75'};
+(function(){var f=window.fetch;window.fetch=function(u,o){var url=String(u&&u.url||u),m=((o&&o.method)||(u&&u.method)||'GET').toUpperCase();
+if(/supabase\.co/.test(url)&&(m!=='GET'||!/\/rest\/v1\//.test(url)))return Promise.reject(new Error('ukázka: zápis vypnut'));return f.apply(this,arguments);};})();</script>
 <meta charset="UTF-8" />
 <!-- Bez `maximum-scale` a `user-scalable=no`: zákaz přiblížení je u aplikace,
      kterou čtou i lidé se špatným viděním na blízko, bariéra bez užitku. -->
@@ -969,6 +973,17 @@ html,body{overflow-x:hidden;}
 .volvo-benefit .eyebrow{color:rgba(255,255,255,.8);}
 .volvo-benefit h3{margin:4px 0 6px;font-size:1.1rem;}
 .volvo-benefit p{margin:0;font-size:.86rem;opacity:.92;line-height:1.45;}
+.vtop{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px;}
+.vlink{display:flex;align-items:center;gap:9px;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 10px;font-family:inherit;color:var(--ink);cursor:pointer;}
+.vlink b{display:block;font-size:.8rem;}.vlink small{display:block;font-size:.7rem;color:var(--muted);}
+.vapp{flex:none;width:32px;height:32px;border-radius:9px;background:#141414;color:#fff;display:grid;place-items:center;font-weight:800;}
+.vapp.web{background:#284E80;}
+.vbanner{position:relative;overflow:hidden;border-radius:20px;padding:16px 16px 14px;margin-bottom:10px;color:#fff;cursor:pointer;
+  background:radial-gradient(120% 90% at 100% 0%,#3C7FC4 0%,rgba(60,127,196,0) 60%),linear-gradient(160deg,#1C3A5E 0%,#141414 100%);}
+.vbanner .eyebrow{color:rgba(255,255,255,.75);}
+.vbanner h3{margin:4px 0 4px;font-size:1.5rem;font-weight:800;}
+.vbanner p{margin:0;font-size:.86rem;opacity:.9;max-width:26ch;}
+.vbanner .vcta{display:inline-block;margin-top:10px;background:#fff;color:#141414;font-weight:800;font-size:.8rem;padding:7px 12px;border-radius:99px;}
 .vnote{font-size:.7rem;color:var(--muted);margin:6px 2px 0;}
 </style>
 </head>
@@ -994,6 +1009,21 @@ html,body{overflow-x:hidden;}
     <!-- PŘEHLED -->
     <div class="screen active" id="s-prehled">
       <div class="pad safe-top">
+        <!-- VOLVO UKÁZKA: nahoře -->
+        <div class="vtop">
+          <button class="vlink" onclick="toast('Ukázka: otevře aplikaci Volvo Cars, pokud ji máte v telefonu, jinak obchod s aplikacemi.')">
+            <span class="vapp">V</span><span><b>Aplikace Volvo Cars</b><small>Otevřít v telefonu</small></span>
+          </button>
+          <button class="vlink" onclick="openExt('https://www.volvocars.com/cz/', true)">
+            <span class="vapp web">&#8599;</span><span><b>volvocars.cz</b><small>Modely a nabídky</small></span>
+          </button>
+        </div>
+        <div class="vbanner" onclick="openExt('https://www.volvocars.com/cz/', true)">
+          <div class="eyebrow">Novinka Volvo</div>
+          <h3>Volvo EX60</h3>
+          <p>Nové plně elektrické SUV. Předobjednávky jsou spuštěné.</p>
+          <span class="vcta">Zjistit více &#8594;</span>
+        </div>
         <div class="status-card">
           <div class="status-head">
             <div class="hi">
@@ -4448,9 +4478,9 @@ function renderOb(){
     B.innerHTML='<div class="ob-step"><div class="ob-fill"></div>'+
       '<div class="vlockup" id="vLockup"><img src="logo-full-dark.png" alt="Práva řidiče" /><span class="x"></span><span class="vw">VOLVO</span></div>'+
       '<div class="ob-fill"></div>'+
-      '<div class="ob-eyebrow" data-text="onboard.uvod.stitek">'+'Pro majitele vozů Volvo'+'</div>'+
-      '<h1 class="title-xl" data-text="onboard.uvod.nadpis">'+'Právní ochrana k vašemu Volvu.'+'</h1>'+
-      '<p data-text="onboard.uvod.popis">'+'Body řidiče, termíny vašeho vozu a advokát po ruce v jedné aplikaci. Pro zákazníky Volvo se zvýhodněním.'+'</p>'+
+      '<div class="ob-eyebrow" >'+'Pro majitele vozů Volvo'+'</div>'+
+      '<h1 class="title-xl" >'+'Právní ochrana k vašemu Volvu.'+'</h1>'+
+      '<p >'+'Body řidiče, termíny vašeho vozu a advokát po ruce v jedné aplikaci. Pro zákazníky Volvo se zvýhodněním.'+'</p>'+
       '<div class="ob-actions"><button class="btn btn-peach" data-text="onboard.uvod.btn" onclick="obGo(1)">'+txt('onboard.uvod.btn','Začít')+'</button>'+
       '<button class="btn btn-install" id="obInstallBtn" onclick="openInstallSheet()"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg><span data-text="onboard.uvod.plocha">'+txt('onboard.uvod.plocha','Přidat aplikaci na plochu')+'</span></button>'+
       /* Pořadí není jedno: kdo se přihlásí v prohlížeči a appku přidá až
@@ -6763,7 +6793,7 @@ let obsahBezi = false, obsahZnovu = false;
    pohled `v_clanky` podle něj pozná, komu smí vydat text placeného článku.
    S anonymním klíčem nedostane text nikdo — ani ten, kdo za něj zaplatil. */
 async function hlavickyObsahu(){
-  const h = { apikey: PR_CFG.SUPABASE_ANON, Authorization: 'Bearer ' + PR_CFG.SUPABASE_ANON };
+  const h = { apikey: VOLVO_OBSAH.k, Authorization: 'Bearer ' + VOLVO_OBSAH.k };
   try{
     if(sb && sb.auth){
       const { data } = await sb.auth.getSession();
@@ -6775,11 +6805,10 @@ async function hlavickyObsahu(){
 }
 
 async function nactiObsah(){
-  if(!PR_CFG.SUPABASE_URL || !PR_CFG.SUPABASE_ANON) return;
   if(obsahBezi){ obsahZnovu = true; return; }
   obsahBezi = true;
   const hlavicky = await hlavickyObsahu();
-  const dotaz = (cesta) => fetch(PR_CFG.SUPABASE_URL + '/rest/v1/' + cesta, { headers: hlavicky })
+  const dotaz = (cesta) => fetch(VOLVO_OBSAH.u + '/rest/v1/' + cesta, { headers: hlavicky })
                             .then(r => r.ok ? r.json() : Promise.reject(r.status));
   try{
     const [oblasti, clanky, sluzby, texty, zpravy, bloky, sazby, napoje, seznamy] = await Promise.all([

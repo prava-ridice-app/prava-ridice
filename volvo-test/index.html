@@ -81,32 +81,40 @@ button{font:inherit;cursor:pointer}
         <div class="sw"><span><i style="background:#284E80"></i>Volvo modrá #284E80</span><span><i style="background:#1C6BBA"></i>akcent #1C6BBA</span><span><i style="background:#141414"></i>černá #141414</span><span><i style="background:#EBEBEB"></i>šedá #EBEBEB</span></div>
       </div>
     </article>
-    <article class="step">
+    <article class="step hl">
       <div class="n">3</div>
       <div>
-        <h2>Karta „Váš vůz Volvo“</h2>
-        <p>Na přehledu pod body řidiče přibude karta vozu: model, termín dalšího servisu, STK a obnova pojištění. Z ní jedním klepnutím asistence Volvo nebo objednání servisu u dealera.</p>
+        <h2>Volvo hned nahoře na přehledu</h2>
+        <p>Úplně nahoře je banner s aktuální novinkou Volva, teď je to nové elektrické SUV Volvo EX60. Pod ním dvě zkratky: otevřít aplikaci Volvo Cars, pokud ji má řidič v telefonu, a stránky volvocars.cz s modely a nabídkami.</p>
         <button class="go" data-a="prehled">Ukázat přehled</button>
       </div>
     </article>
     <article class="step">
       <div class="n">4</div>
       <div>
-        <h2>Výhoda pro zákazníky Volvo</h2>
-        <p>Výrazná karta s nabídkou jen pro majitele Volva, například konzultace s advokátem zdarma a zvýhodněné zastoupení. Konkrétní podmínky domluvíme s Volvem.</p>
+        <h2>Karta „Váš vůz Volvo“</h2>
+        <p>Pod body řidiče je karta vozu s modelem a termíny servisu, STK a pojištění. Jedním klepnutím se z ní volá asistence Volvo nebo objednává servis u dealera.</p>
+        <button class="go" data-a="vuz">Ukázat kartu vozu</button>
       </div>
     </article>
     <article class="step">
       <div class="n">5</div>
       <div>
-        <h2>Vše ostatní funguje jako dnes</h2>
+        <h2>Výhoda pro zákazníky Volvo</h2>
+        <p>Karta s nabídkou jen pro majitele Volva. Konkrétní podmínky domluvíme s Volvem.</p>
+      </div>
+    </article>
+    <article class="step">
+      <div class="n">6</div>
+      <div>
+        <h2>Všechno ostatní je jako v naší aplikaci</h2>
+        <p>Zprávy, průvodce, služby i profil mají stejný obsah jako aplikace Práva řidiče, protože se načítají ze stejné databáze. Ukázka do ní nic nezapisuje.</p>
         <ul>
           <li>hlídání bodů řidiče a výstraha před 12 body</li>
           <li>postup po dopravní nehodě krok za krokem</li>
           <li>právní průvodce, pokuty, úřady a konzultace</li>
           <li>upozornění do telefonu a připomínky termínů</li>
         </ul>
-        <button class="go" data-a="prehled">Projít aplikaci</button>
       </div>
     </article>
   </section>
@@ -131,16 +139,18 @@ button{font:inherit;cursor:pointer}
       Object.keys(window.localStorage).filter(k => k.startsWith('volvo-demo:')).forEach(k => window.localStorage.removeItem(k)); }catch(e){}
     app.src = 'app/index.html?t=' + Date.now();
   };
-  const prehled = () => {
+  const prehled = (vuz) => {
     try{
       const x = w();
       if(typeof x.obDone === 'function') x.obDone();
       if(typeof x.go === 'function') x.go('prehled');
-      x.document.getElementById('volvoCard')?.scrollIntoView({behavior:'smooth',block:'center'});
+      const cil = x.document.getElementById(vuz ? 'volvoCard' : 's-prehled');
+      if(vuz) cil?.scrollIntoView({behavior:'smooth',block:'center'});
+      else { const sc = x.document.getElementById('view'); if(sc) sc.scrollTop = 0; x.scrollTo(0,0); }
     }catch(e){}
   };
   document.querySelectorAll('[data-a]').forEach(b => b.addEventListener('click', () => {
-    b.dataset.a === 'uvod' ? uvod() : prehled();
+    b.dataset.a === 'uvod' ? uvod() : prehled(b.dataset.a === 'vuz');
     if(matchMedia('(max-width:900px)').matches) app.scrollIntoView({behavior:'smooth',block:'start'});
   }));
 
