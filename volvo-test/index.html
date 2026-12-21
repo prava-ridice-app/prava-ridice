@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<meta name="robots" content="noindex,nofollow" />
+<title>Práva řidiče × Volvo · ukázka aplikace</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+<style>
+:root{--navy:#141414;--blue:#284E80;--steel:#1C6BBA;--mist:#EBEBEB;--line:#D5D5D5;--ink:#141414;--muted:#5A5A5A;--bg:#FAFAFA}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.1;margin:0}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--steel);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--navy);color:#fff}
+.top .in{max-width:1240px;margin:0 auto;padding:22px 24px 26px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:flex-end;justify-content:space-between}
+.lock{display:flex;align-items:center;gap:14px}
+.lock img{width:118px;height:auto}
+.lock i{width:1px;height:32px;background:rgba(255,255,255,.35)}
+.lock b{letter-spacing:.32em;font-weight:700;font-size:1.15rem}
+.top h1{font-size:clamp(28px,4vw,44px);font-weight:800;margin-top:14px;max-width:16ch}
+.top p{margin:10px 0 0;color:#D5D5D5;max-width:56ch}
+.tag{background:var(--steel);color:#fff;border-radius:99px;padding:6px 12px;font-size:13px;font-weight:700}
+</style>
+<header class="top"><div class="in">
+  <div>
+    <div class="lock"><img src="app/logo-full-dark.png" alt="Práva řidiče" /><i></i><b>VOLVO</b></div>
+    <h1>Aplikace Práva řidiče pro zákazníky Volvo</h1>
+    <p>Stejná aplikace, jakou dnes používají naši klienti, v barvách Volva a s několika funkcemi navíc pro majitele vozů. Vpravo v telefonu se dá proklikávat.</p>
+  </div>
+  <span class="tag">Návrh spolupráce · ukázka</span>
+</div></header>
+
+<style>
+.wrap{max-width:1240px;margin:0 auto;padding:34px 24px 60px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:48px;align-items:start}
+.phone-col{position:sticky;top:20px;width:min(420px,100%);display:flex;flex-direction:column;align-items:center;gap:12px}
+.phone{--s:.8;width:calc(414px * var(--s));height:calc(868px * var(--s));border-radius:calc(56px * var(--s));background:#0B0B0B;padding:calc(12px * var(--s));overflow:hidden;flex:none;box-shadow:0 30px 70px rgba(16,26,38,.28)}
+.screen{width:390px;height:844px;border:0;border-radius:44px;background:#142233;transform:scale(var(--s));transform-origin:0 0;display:block}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.ctl button,.go{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:99px;padding:10px 16px;font-weight:700;min-height:44px}
+.ctl button:hover,.go:hover{border-color:var(--steel)}
+.steps{display:flex;flex-direction:column;gap:22px}
+.step{border-top:1px solid var(--line);padding-top:22px;display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px}
+.step .n{width:44px;height:44px;border-radius:50%;background:var(--mist);color:var(--blue);display:grid;place-items:center;font-weight:800}
+.step.hl .n{background:var(--blue);color:#fff}
+.step h2{font-size:clamp(22px,2.4vw,30px);font-weight:800}
+.step p{margin:8px 0 0;color:var(--muted);max-width:62ch}
+.step ul{margin:10px 0 0;padding-left:18px;color:var(--muted)}
+.go{margin-top:14px;background:var(--blue);color:#fff;border-color:var(--blue)}
+.go:hover{background:#2A609D}
+.sw{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.sw span{display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted)}
+.sw i{width:28px;height:28px;border-radius:8px;border:1px solid var(--line)}
+.note{background:var(--mist);border-radius:14px;padding:14px 16px;color:var(--blue);font-size:15px;margin-top:12px}
+@media(max-width:900px){.wrap{grid-template-columns:minmax(0,1fr);gap:28px}.phone-col{position:static;order:-1}}
+</style>
+<main class="wrap">
+  <section class="steps">
+    <article class="step hl">
+      <div class="n">1</div>
+      <div>
+        <h2>Úvodní obrazovka s Volvem</h2>
+        <p>První dojem po otevření aplikace. Společné logo Práva řidiče a Volvo, oslovení majitelů vozů Volvo a nabídka, co aplikace umí. Zákazník Volva tak hned vidí, že je to služba ke značce, kterou si vybral.</p>
+        <button class="go" data-a="uvod">Ukázat úvodní obrazovku</button>
+        <div class="note">Logo Volvo je zatím jen jako text. Doplníme ho v podobě z prezentace Volva.</div>
+      </div>
+    </article>
+    <article class="step">
+      <div class="n">2</div>
+      <div>
+        <h2>Barvy Volva v celé aplikaci</h2>
+        <p>Tlačítka, karty i úvod přebírají barvy z design systému Volvo Cars: hlavní modrou, akcentovou modrou, černou a šedé místo naší zelené a meruňkové. Rozložení a ovládání zůstává stejné, takže nic nového se není třeba učit.</p>
+        <div class="sw"><span><i style="background:#284E80"></i>Volvo modrá #284E80</span><span><i style="background:#1C6BBA"></i>akcent #1C6BBA</span><span><i style="background:#141414"></i>černá #141414</span><span><i style="background:#EBEBEB"></i>šedá #EBEBEB</span></div>
+      </div>
+    </article>
+    <article class="step">
+      <div class="n">3</div>
+      <div>
+        <h2>Karta „Váš vůz Volvo“</h2>
+        <p>Na přehledu pod body řidiče přibude karta vozu: model, termín dalšího servisu, STK a obnova pojištění. Z ní jedním klepnutím asistence Volvo nebo objednání servisu u dealera.</p>
+        <button class="go" data-a="prehled">Ukázat přehled</button>
+      </div>
+    </article>
+    <article class="step">
+      <div class="n">4</div>
+      <div>
+        <h2>Výhoda pro zákazníky Volvo</h2>
+        <p>Výrazná karta s nabídkou jen pro majitele Volva, například konzultace s advokátem zdarma a zvýhodněné zastoupení. Konkrétní podmínky domluvíme s Volvem.</p>
+      </div>
+    </article>
+    <article class="step">
+      <div class="n">5</div>
+      <div>
+        <h2>Vše ostatní funguje jako dnes</h2>
+        <ul>
+          <li>hlídání bodů řidiče a výstraha před 12 body</li>
+          <li>postup po dopravní nehodě krok za krokem</li>
+          <li>právní průvodce, pokuty, úřady a konzultace</li>
+          <li>upozornění do telefonu a připomínky termínů</li>
+        </ul>
+        <button class="go" data-a="prehled">Projít aplikaci</button>
+      </div>
+    </article>
+  </section>
+
+  <aside class="phone-col">
+    <div class="phone"><iframe class="screen" id="app" src="app/index.html" title="Ukázka aplikace Práva řidiče pro Volvo"></iframe></div>
+    <div class="ctl"><button data-a="uvod">Úvod</button><button data-a="prehled">Přehled</button></div>
+  </aside>
+</main>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+  const app = document.getElementById('app');
+  const w = () => app.contentWindow;
+  const ph = document.querySelector('.phone'), col = document.querySelector('.phone-col');
+  const fit = () => { const s = Math.min(1, (innerHeight - 100) / 868, col.clientWidth / 414); ph.style.setProperty('--s', Math.max(.45, s).toFixed(3)); };
+  const fitObs = new ResizeObserver(fit); fitObs.observe(col); addEventListener('resize', fit); fit();
+  const uvod = () => {
+    try{ /* klíče ukázky mají vlastní předponu, ostrá aplikace zůstává */
+      Object.keys(window.localStorage).filter(k => k.startsWith('volvo-demo:')).forEach(k => window.localStorage.removeItem(k)); }catch(e){}
+    app.src = 'app/index.html?t=' + Date.now();
+  };
+  const prehled = () => {
+    try{
+      const x = w();
+      if(typeof x.obDone === 'function') x.obDone();
+      if(typeof x.go === 'function') x.go('prehled');
+      x.document.getElementById('volvoCard')?.scrollIntoView({behavior:'smooth',block:'center'});
+    }catch(e){}
+  };
+  document.querySelectorAll('[data-a]').forEach(b => b.addEventListener('click', () => {
+    b.dataset.a === 'uvod' ? uvod() : prehled();
+    if(matchMedia('(max-width:900px)').matches) app.scrollIntoView({behavior:'smooth',block:'start'});
+  }));
+
+  if(window.Lenis && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    const lenis = new Lenis();
+    const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
+    requestAnimationFrame(raf);
+  }
+  if(window.gsap && !matchMedia('(prefers-reduced-motion: reduce)').matches){
+    gsap.from('.top .in > *', {y:18, opacity:0, duration:.7, stagger:.08, ease:'power2.out'});
+    gsap.from('.phone', {y:30, opacity:0, duration:.9, delay:.15, ease:'power3.out'});
+    gsap.from('.step', {y:16, opacity:0, duration:.6, delay:.25, stagger:.08, ease:'power2.out'});
+  }
+}
+</script>
+</body>
+</html>
