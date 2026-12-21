@@ -954,10 +954,11 @@ html,body{overflow-x:hidden;}
 :root{--bg:#FAFAFA;--accent-ink:#1C6BBA;--accent-ink-2:#284E80;--cream:#EBEBEB;--cream-line:#D5D5D5;}
 .nav-btn.active .ic{background:rgba(28,107,186,.14);}
 .nav-btn.active{color:#284E80;}
-.vlockup{display:flex;align-items:center;justify-content:center;gap:16px;align-self:center;margin:0 0 6px;}
-.vlockup img{width:150px;height:auto;}
+#obBody{overflow-x:hidden;}
+.vlockup{display:flex;align-items:center;justify-content:center;gap:12px;align-self:center;margin:0 0 6px;max-width:100%;}
+.vlockup img{width:132px;height:auto;flex:none;}
 .vlockup .x{width:1px;height:44px;background:rgba(255,255,255,.35);}
-.vlockup .vw{font-weight:700;font-size:1.65rem;letter-spacing:.32em;color:#fff;padding-left:.32em;}
+.vlockup .vw{font-weight:700;font-size:1.45rem;letter-spacing:.26em;margin-right:-.26em;color:#fff;white-space:nowrap;}
 .vdemo{position:fixed;bottom:calc(74px + var(--nav-safe));right:8px;z-index:90;background:#2F6FA7;color:#fff;font:700 10px/1 system-ui,sans-serif;letter-spacing:.06em;padding:5px 8px;border-radius:99px;pointer-events:none;}
 .volvo-card{background:var(--card);border-radius:20px;padding:14px;margin-top:10px;box-shadow:var(--shadow);}
 .volvo-card .vh{display:flex;justify-content:space-between;align-items:center;gap:10px;}
