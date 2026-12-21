@@ -955,6 +955,8 @@ html,body{overflow-x:hidden;}
 .nav-btn.active .ic{background:rgba(28,107,186,.14);}
 .nav-btn.active{color:#284E80;}
 #obBody{overflow-x:hidden;}
+#obBody .ob-step:has(.vlockup) .ob-eyebrow,#obBody .ob-step:has(.vlockup) h1,#obBody .ob-step:has(.vlockup) > p{text-align:center;}
+#obBody .ob-step:has(.vlockup) > p{margin-left:auto;margin-right:auto;max-width:30ch;}
 .vlockup{display:flex;align-items:center;justify-content:center;gap:12px;align-self:center;margin:0 0 6px;max-width:100%;}
 .vlockup img{width:132px;height:auto;flex:none;}
 .vlockup .x{width:1px;height:44px;background:rgba(255,255,255,.35);}
@@ -4481,7 +4483,7 @@ function renderOb(){
       '<div class="ob-fill"></div>'+
       '<div class="ob-eyebrow" >'+'Pro majitele vozů Volvo'+'</div>'+
       '<h1 class="title-xl" >'+'Právní ochrana k vašemu Volvu.'+'</h1>'+
-      '<p >'+'Body řidiče, termíny vašeho vozu a advokát po ruce v jedné aplikaci. Pro zákazníky Volvo se zvýhodněním.'+'</p>'+
+      '<p >'+'Body řidiče, termíny vašeho vozu a rady, co dělat na silnici i na úřadě. Pro zákazníky Volvo zdarma.'+'</p>'+
       '<div class="ob-actions"><button class="btn btn-peach" data-text="onboard.uvod.btn" onclick="obGo(1)">'+txt('onboard.uvod.btn','Začít')+'</button>'+
       '<button class="btn btn-install" id="obInstallBtn" onclick="openInstallSheet()"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M4 21h16"/></svg><span data-text="onboard.uvod.plocha">'+txt('onboard.uvod.plocha','Přidat aplikaci na plochu')+'</span></button>'+
       /* Pořadí není jedno: kdo se přihlásí v prohlížeči a appku přidá až
