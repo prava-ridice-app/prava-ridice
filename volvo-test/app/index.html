@@ -987,6 +987,10 @@ html,body{overflow-x:hidden;}
 .vbanner h3{margin:4px 0 4px;font-size:1.5rem;font-weight:800;}
 .vbanner p{margin:0;font-size:.86rem;opacity:.9;max-width:26ch;}
 .vbanner .vcta{display:inline-block;margin-top:10px;background:#fff;color:#141414;font-weight:800;font-size:.8rem;padding:7px 12px;border-radius:99px;}
+.vtest{margin:0 auto 14px;max-width:32ch;text-align:center;font-size:.7rem;line-height:1.4;color:rgba(255,255,255,.62);border:1px solid rgba(255,255,255,.18);border-radius:10px;padding:7px 10px;}
+button[onclick*="predplatne"]{display:none!important;}
+.zamek-blok span{display:none;}
+.zamek-blok::after{content:"V testovací ukázce je tato část skrytá. Zákazníci Volva ji v aplikaci uvidí celou.";}
 .vnote{font-size:.7rem;color:var(--muted);margin:6px 2px 0;}
 </style>
 </head>
@@ -3838,7 +3842,7 @@ async function zeptejSeNaVahu(){
   renderCalcG();
 }
 
-function maPlnyPristup(){
+function maPlnyPristup(){ return true; /* VOLVO UKÁZKA: vše jako PREMIUM */
   /* Plný přístup je navázaný na účet — bez přihlášení platit nemůže, ať už
      si telefon pamatuje cokoli. Dokud se ale přihlášení teprve zjišťuje nebo
      se nepodařilo ověřit, drží se poslední známý stav: kdo je v tunelu, nemá
@@ -4479,7 +4483,7 @@ function renderOb(){
   const B=document.getElementById('obBody');
   if(ob.step===0){
     B.innerHTML='<div class="ob-step"><div class="ob-fill"></div>'+
-      '<div class="vlockup" id="vLockup"><img src="logo-full-dark.png" alt="Práva řidiče" /><span class="x"></span><span class="vw">VOLVO</span></div>'+
+      '<p class="vtest">Testovací verze aplikace. Veškerý obsah je duševním vlastnictvím PRÁVA ŘIDIČE, Advokátní kancelář s.r.o., a bez jejího souhlasu jej nelze kopírovat ani dále šířit.</p><div class="vlockup" id="vLockup"><img src="logo-full-dark.png" alt="Práva řidiče" /><span class="x"></span><span class="vw">VOLVO</span></div>'+
       '<div class="ob-fill"></div>'+
       '<div class="ob-eyebrow" >'+'Pro majitele vozů Volvo'+'</div>'+
       '<h1 class="title-xl" >'+'Právní ochrana k vašemu Volvu.'+'</h1>'+
