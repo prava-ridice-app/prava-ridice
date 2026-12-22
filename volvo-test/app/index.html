@@ -4268,11 +4268,11 @@ function obDots(){
   document.getElementById('obDots').innerHTML=Array.from({length:OB_STEPS},(_,i)=>'<i class="'+(i===ob.step?'on':'')+'"></i>').join('');
   document.getElementById('obBack').style.visibility = ob.step>0?'visible':'hidden';
 }
-function obGo(d){ ob.step=Math.max(0,Math.min(OB_STEPS-1,ob.step+d)); renderOb(); }
+function obGo(d){ ob.step=Math.max(0,Math.min(OB_STEPS-1,ob.step+d)); if(ob.step>=3){ obDone(); return; } renderOb(); }
 function obPoints(d){ ob.points=Math.max(0,Math.min(12,ob.points+d)); renderOb(); }
 function obFinish(save){
   if(save){ state.points=ob.points; state.notif=ob.notif; renderPoints(); renderNotif(); saveState(); }
-  ob.step=3; renderOb();
+  obDone(); /* VOLVO UKÁZKA: bez kroku s e-mailem */
 }
 function obDone(){
   try{ localStorage.setItem('pr-onboarded','1'); }catch(e){}
